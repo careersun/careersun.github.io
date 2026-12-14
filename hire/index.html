@@ -411,12 +411,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 <style>
 .front h1 .q{--t:clamp(56px,5vw,72px);display:flex;align-items:center;gap:calc(var(--t)*.3)}
 .front .logo3d{--s:calc(var(--t)/.64);display:block;flex:none;position:relative;width:var(--s);aspect-ratio:1;margin:calc((var(--t) - var(--s))/2) calc(var(--s)*-.18);pointer-events:none}
-.logo3d img,.logo3d canvas{position:absolute;display:block}
+.logo3d .mw,.logo3d canvas{position:absolute;display:block}
 .logo3d canvas{inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
-.logo3d img{left:18%;top:18%;width:64%;height:64%;transition:opacity .6s ease}
+.logo3d .mw{left:18%;top:18%;width:64%;height:64%;border-radius:20%;overflow:hidden;isolation:isolate;transform:translateZ(0);transition:opacity .6s ease}.logo3d .mw img{display:block;width:100%;height:100%}
 .logo3d.on canvas{opacity:1}
-.logo3d.on img{opacity:0}
-@media (prefers-reduced-motion:no-preference){.logo3d:not(.on) img{opacity:0;animation:logo3dfade 1s ease .5s forwards}@keyframes logo3dfade{to{opacity:1}}}
+.logo3d.on .mw{opacity:0}
+@media (prefers-reduced-motion:no-preference){.logo3d .mw::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);transform:translateX(0) skewX(-12deg);animation:msheen 2.8s linear 1s infinite}}
 .mlogo{position:relative;display:block;flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
 .mlogo img{display:block}
 @media (prefers-reduced-motion:no-preference){.mlogo::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);transform:translateX(0) skewX(-12deg);pointer-events:none;animation:msheen 2.8s linear 1s infinite}@keyframes msheen{0%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(420%) skewX(-12deg)}}}
@@ -441,7 +441,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 
 <header class="wrap front" id="top6">
   <div>
-    <h1><span class="q"><span class="logo3d" id="logo3d" data-src="/favicon.png" data-mod="/hire/logo3d.min.js" aria-hidden="true"><img src="/favicon.png" alt="" width="512" height="512" decoding="async"></span>正職代招｜職缺開了沒人來？</span><span class="a"><span class="hl">交給</span>中基層獵才。</span></h1>
+    <h1><span class="q"><span class="logo3d" id="logo3d" data-src="/favicon.png" data-mod="/hire/logo3d.min.js" aria-hidden="true"><span class="mw"><img src="/hire/logo-metal-160.png" alt="" width="160" height="160" decoding="async"></span></span>正職代招｜職缺開了沒人來？</span><span class="a"><span class="hl">交給</span>中基層獵才。</span></h1>
     <p class="deck">日玖國際旗下 JOB365，幫企業找會計、客服、行政助理等正職。<br>顧問主動找人，一對一面談後才推薦。<br>人選報到才收費。費用按第一個月的實際在職天數計算，最多約一個月薪資。</p>
   </div>
   <div>
@@ -902,14 +902,21 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
 <script>(function(){var s=location.search,q=new URLSearchParams(s).get('go'),id={form:'hireForm',contact:'contact'}[q]||(/%23hireForm|#hireForm/i.test(s)?'hireForm':'');if(!id)return;function go(){var e=document.getElementById(id);if(e)e.scrollIntoView();}addEventListener('load',function(){go();setTimeout(go,700);});})();</script>
 <script src="/count.js?v=2"></script>
 <script src="/align.js" defer></script>
-<script>/* 等頁面載入完、瀏覽器有空時才載入 3D（不拖慢第一屏與追蹤碼） */
+<script>/* 手機與觸控裝置只用靜態金屬 logo；電腦版等訪客捲動或移動滑鼠後才載入 3D */
 (function(){
   var box = document.getElementById('logo3d'); if (!box) return;
+  if (matchMedia('(max-width:760px),(pointer:coarse)').matches) return;
   var c = navigator.connection; if (c && c.saveData) return;
-  try { var t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (e) { return; }
-  function go(){ import(box.dataset.mod).then(function(m){ return m.start(box); }).catch(function(){}); }
-  function idle(){ ('requestIdleCallback' in window) ? requestIdleCallback(go, {timeout: 1500}) : setTimeout(go, 300); }
-  if (document.readyState === 'complete') idle(); else addEventListener('load', idle);
+  var ev = ['scroll','mousemove','pointerdown','keydown','wheel'], done = false;
+  function go(){
+    if (done) return; done = true;
+    ev.forEach(function(e){ removeEventListener(e, go, true); });
+    try { var t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (x) { return; }
+    var run = function(){ import(box.dataset.mod).then(function(m){ return m.start(box); }).catch(function(){}); };
+    ('requestIdleCallback' in window) ? requestIdleCallback(run, {timeout: 1000}) : setTimeout(run, 200);
+  }
+  function arm(){ ev.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true, once: true}); }); }
+  if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
 })();</script>
 </body>
 </html>
