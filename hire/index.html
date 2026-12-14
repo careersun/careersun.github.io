@@ -428,6 +428,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 .btn-brand,.btn-line{box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 @media (max-width:600px){.front h1 .q{--t:48px;font-size:1.2rem;letter-spacing:.02em}}
 </style>
+<style>/* 「報到才收費」章在蓋章動畫開始前是放大1.5倍、透明的，會多出幾px讓窄螢幕出現左右捲軸；只裁掉左右超出畫面的部分，畫面不變 */header.front{overflow-x:clip}</style>
 </head>
 <body data-page="home">
 <a class="skip" href="#hireForm">跳到需求表單</a>

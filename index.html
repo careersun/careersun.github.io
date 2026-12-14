@@ -461,6 +461,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 .mlogo img{display:block}
 @media (prefers-reduced-motion:no-preference){.mlogo::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);transform:translateX(0) skewX(-12deg);pointer-events:none;animation:msheen 2.8s linear 1s infinite}@keyframes msheen{0%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(420%) skewX(-12deg)}}}
 </style>
+<style>/* 「報到才收費」章在蓋章動畫開始前是放大1.5倍、透明的，會多出幾px讓窄螢幕出現左右捲軸；只裁掉左右超出畫面的部分，畫面不變 */header.front{overflow-x:clip}</style>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">跳到主要內容</a>
