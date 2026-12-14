@@ -456,13 +456,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 <style>.front h1 .q{padding-left:.115em}.front h1 .hl{margin-left:-.06em;background-origin:padding-box}.role-list,.pick-grid{margin-left:-17.5px}.finfo{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:12px 0 0}.finfo dt{color:#9fabbf}.finfo dd{margin:0}.finfo a{text-decoration:none}.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.fbtns .btn{margin-top:0}@media(max-width:1000px){.role-list,.pick-grid{margin-left:-13.5px}.role-list li,.pick-grid a{padding-left:12px;padding-right:12px}.offer,.calc{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.offer .hanko{right:6px}}</style>
 <script src="/hire/src.js"></script>
 <style>@media (max-width:400px){.topnav .wrap{gap:8px}.topnav .logo{gap:8px}.topnav .logo span{letter-spacing:.06em}.topnav .logo small{letter-spacing:0}.nav-right .nav-cta{padding:6px 10px}.nav-right{gap:6px}}</style>
+<style>
+.mlogo{position:relative;display:block;flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.mlogo img{display:block}
+@media (prefers-reduced-motion:no-preference){.mlogo::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);transform:translateX(0) skewX(-12deg);pointer-events:none;animation:msheen 2.8s linear 1s infinite}@keyframes msheen{0%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(420%) skewX(-12deg)}}}
+</style>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">跳到主要內容</a>
 
 <nav class="topnav" aria-label="主選單">
   <div class="wrap mast">
-    <a class="logo" href="/"><img src="/favicon-192.png" alt="JOB365 Logo" width="32" height="32"><span><b>中基層獵才</b><small>JOB365｜日玖國際旗下團隊</small></span></a>
+    <a class="logo" href="/"><span class="mlogo"><img src="/hire/logo-metal.png" alt="JOB365 Logo" width="32" height="32"></span><span><b>中基層獵才</b><small>JOB365｜日玖國際旗下團隊</small></span></a>
     <div class="nav-links" id="navLinks"><a href="/hire/" data-ga="home_nav_home">服務介紹</a><a href="/hire/pricing.html" data-ga="home_nav_pricing">收費方式</a><a href="/hire/process.html" data-ga="home_nav_process">合作流程</a><a href="/hire/faq.html" data-ga="home_nav_faq">常見問題</a><a href="/hire/guide/" data-ga="home_nav_guide">招募指南</a><a class="nav-job" href="/#jobs" data-ga="home_nav_jobs">委託實績</a><a class="nav-cta" href="/hire/#hireForm" data-ga="home_nav_cta">免費諮詢</a></div>
     <div class="nav-right"><a class="nav-cta" href="/hire/#hireForm" data-ga="home_nav_cta">免費諮詢</a><button class="nav-burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks"><span></span></button></div>
   </div>
