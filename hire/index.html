@@ -217,7 +217,8 @@ h1 .a{display:block;font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.15;letter-s
 .funnel div:last-child strong{color:var(--ink)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,44px)}
 .steps li{padding:22px 0 20px;border-bottom:1px solid var(--hair)}
-.steps .n{font:600 1rem var(--cond);letter-spacing:.1em;color:var(--muted)}
+.steps .n{display:flow-root;font:700 .9rem/1.6 var(--sans);color:var(--muted)}
+.steps > li > h3{display:flow-root}
 .steps h3{margin:4px 0 6px;font:900 1.12rem/1.5 var(--serif)}
 .steps p{font-size:.92rem;color:var(--sub);line-height:1.85}
 
@@ -259,6 +260,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .pick-grid a:hover{background:var(--ink);color:#fff}
 .pick-grid a.on{background:var(--ink);color:#fff}
 .alt{margin-top:32px;padding-top:24px;border-top:1px solid var(--hair);display:grid;gap:10px;max-width:360px}
+@media (max-width:980px){.alt{max-width:none}}
+@media (max-width:600px){.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pick-grid a{justify-content:center;padding:0 6px;letter-spacing:0}}
+@media (max-width:359px){.pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tel{font-size:.92rem;color:var(--sub)}
 .tel a{font:600 1.4rem var(--cond);letter-spacing:.06em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
 .hours{font-size:.82rem;color:var(--muted)}
@@ -402,8 +406,30 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 .steps ul li{position:relative;padding:0 0 0 1.1em;margin:0 0 4px;border:0}
 .steps ul li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:#c2410c}
 .steps > li h3{margin-bottom:10px}
+.steps ul ul{margin:4px 0 0}
+.steps ul ul li{margin:0 0 2px}
+.steps ul ul li::before{width:5px;height:5px;background:none;border:1.5px solid #c2410c;box-sizing:border-box}
 @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.steps{grid-template-columns:1fr}}
+/* 捲動時間軸：參考 MengTo/Skills scroll-progress-timeline（MIT），改寫成純 CSS/JS。線與圓點是裝飾，步驟內容照常可讀 */
+.steps.tl{position:relative}
+.steps.tl::before,.steps.tl::after{content:"";position:absolute;pointer-events:none}
+.steps.tl > li{position:relative}
+.steps.tl > li::before{content:"";position:absolute;width:9px;height:9px;border:1.5px solid var(--muted);background:var(--paper);border-radius:50%;box-sizing:border-box;transition:background-color .2s,border-color .2s}
+.steps.tl > li.on::before{background:var(--neon);border-color:var(--neon)}
+@media (min-width:981px){
+  .steps.tl::before,.steps.tl::after{top:0;left:var(--tl-a,0);width:var(--tl-len,0);height:2px}
+  .steps.tl::before{background:var(--hair)}
+  .steps.tl::after{background:var(--neon);transform-origin:left;transform:scaleX(var(--p,0))}
+  .steps.tl > li::before{top:-3.5px;left:0}
+}
+@media (max-width:600px){
+  .steps.tl::before,.steps.tl::after{left:-12px;top:var(--tl-a,0);height:var(--tl-len,0);width:2px}
+  .steps.tl::before{background:var(--hair)}
+  .steps.tl::after{background:var(--neon);transform-origin:top;transform:scaleY(var(--p,0))}
+  .steps.tl > li::before{left:-15.5px;top:29px}
+}
+@media (min-width:601px) and (max-width:980px){.steps.tl::before,.steps.tl::after,.steps.tl > li::before{display:none}}
 </style>
 
 <style>.front h1 .hl{margin-left:-.06em;background-origin:padding-box}.role-list{margin-left:-17.5px}.finfo{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:12px 0 0}.finfo dt{color:#9fabbf}.finfo dd{margin:0}.finfo a{text-decoration:none}.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.fbtns .btn{margin-top:0}@media(max-width:1000px){.role-list{margin-left:-13.5px}.role-list li{padding-left:12px;padding-right:12px}.offer,.calc{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.offer .hanko{right:6px}}</style>
@@ -483,10 +509,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
     <div><strong><span class="hl">3–4</span><small>位</small></strong><span>推薦給你</span></div>
   </div>
   <ol class="steps">
-    <li><span class="n">STEP 01</span><h3>告訴我們要找什麼人</h3><ul><li>職缺、人數、工作地點</li><li>薪資範圍、班別、希望到職時間</li><li>顧問跟你確認用人條件</li></ul></li>
-    <li><span class="n">STEP 02</span><h3>主動找人，先篩一輪</h3><ul><li>從人才庫找人，同步刊登職缺曝光</li><li>顧問一對一面談，先確認：</li><li>經歷與技能是否符合</li><li>薪資期待在你的範圍內</li><li>能通勤、能配合班別</li><li>可到職時間與過去穩定度</li></ul></li>
-    <li><span class="n">STEP 03</span><h3>只推薦篩過的人，排好面試</h3><ul><li>條件符合的人選才推薦給你</li><li>面試時間我們幫你約好</li><li>面試前再三提醒人選，減少放鳥</li><li>面試後雙方回饋，我們居中溝通</li></ul></li>
-    <li><span class="n">STEP 04</span><h3>錄取報到，才收費</h3><ul><li>Offer 條件由我們協助溝通</li><li>人選報到才收費，只收第一個月</li><li>報到後持續關懷人員狀況</li></ul></li>
+    <li><span class="n">步驟一</span><h3>告訴我們要找什麼人</h3><ul><li>職缺、人數、工作地點</li><li>薪資範圍、班別、希望到職時間</li><li>顧問跟你確認用人條件</li></ul></li>
+    <li><span class="n">步驟二</span><h3>主動找人，先篩一輪</h3><ul><li>從人才庫找人，同步刊登職缺曝光</li><li>顧問一對一面談，先確認：<ul><li>經歷與技能是否符合</li><li>薪資期待在你的範圍內</li><li>能通勤、能配合班別</li><li>可到職時間與過去穩定度</li></ul></li></ul></li>
+    <li><span class="n">步驟三</span><h3>只推薦篩過的人，排好面試</h3><ul><li>條件符合的人選才推薦給你</li><li>面試時間我們幫你約好</li><li>面試前再三提醒人選，減少放鳥</li><li>面試後雙方回饋，我們居中溝通</li></ul></li>
+    <li><span class="n">步驟四</span><h3>錄取報到，才收費</h3><ul><li>Offer 條件由我們協助溝通</li><li>人選報到才收費，只收第一個月</li><li>報到後持續關懷人員狀況</li></ul></li>
   </ol>
 </section>
 
@@ -553,7 +579,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
     <div class="alt">
       <a class="btn btn-line solid" href="https://line.me/R/ti/p/@642ahllq" target="_blank" rel="noopener" data-ga="employer_line_click">加入官方 LINE<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="tel">或撥專線<a href="tel:035643252" data-ga="employer_tel_click">03-5643252</a></p>
-      <p class="hours">受理時間09:00–17:45（國定假日休息）・<a class="ul" href="https://maps.google.com/?cid=6082274333580411568" target="_blank" rel="noopener" data-ga="gbp_click">Google 評論4.4★</a></p>
+      <p class="hours">受理時間09:00–17:45（紅字日休息）・<a class="ul" href="https://maps.google.com/?cid=6082274333580411568" target="_blank" rel="noopener" data-ga="gbp_click">Google 評論4.4★</a></p>
     </div>
   </div>
   <form id="hireForm" novalidate>
@@ -604,7 +630,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
       <div class="co">
         <h3>JOB365中基層獵才</h3>
         <p><a class="ul" href="http://zjiou.com.tw/" target="_blank" rel="noopener" data-ga="parent_site_click">日玖國際</a>旗下的正職代招團隊，專做中基層人才。日玖國際是新竹在地超過30年的人力資源公司。</p>
-        <dl class="finfo"><dt>總公司</dt><dd>新竹市東區關新路27號15樓之1</dd><dt>專線</dt><dd><a href="tel:035643252" data-ga="employer_tel_click">03-5643252</a></dd><dt>服務時間</dt><dd>09:00–17:45（國定假日休息）</dd></dl>
+        <dl class="finfo"><dt>總公司</dt><dd>新竹市東區關新路27號15樓之1</dd><dt>專線</dt><dd><a href="tel:035643252" data-ga="employer_tel_click">03-5643252</a></dd><dt>服務時間</dt><dd>09:00–17:45（紅字日休息）</dd></dl>
         <div class="fbtns"><a class="btn" href="http://zjiou.com.tw/" target="_blank" rel="noopener" data-ga="parent_site_click">認識日玖國際<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
       <div>
@@ -919,6 +945,41 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
   }
   function arm(){ ev.forEach(function(e){ addEventListener(e, go, {capture: true, passive: true, once: true}); }); }
   if (document.readyState === 'complete') arm(); else addEventListener('load', arm);
+})();</script>
+<script>/* 捲動時間軸：參考 MengTo/Skills scroll-progress-timeline（MIT License, (c) 2026 Meng To）。電腦版四欄時是橫線、手機一欄時是左側直線；減少動態效果時直接顯示完整的線 */
+(function(){
+  var ol = document.querySelector('.steps'); if (!ol) return;
+  var li = [].slice.call(ol.children); if (li.length < 2) return;
+  ol.classList.add('tl');
+  var still = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:981px)'), narrow = matchMedia('(max-width:600px)');
+  var a = 0, len = 0, pend = false, seen = false;
+  function geo(){
+    var r = ol.getBoundingClientRect();
+    if (wide.matches){ a = li[0].getBoundingClientRect().left - r.left + 4.5; len = li[li.length-1].getBoundingClientRect().left - r.left + 4.5 - a; }
+    else if (narrow.matches){ var d = function(x){ var b = x.getBoundingClientRect(); return b.top - r.top + parseFloat(getComputedStyle(x).paddingTop) + 11.5; }; a = d(li[0]); len = d(li[li.length-1]) - a; }
+    ol.style.setProperty('--tl-a', a + 'px'); ol.style.setProperty('--tl-len', Math.max(0, len) + 'px');
+    paint();
+  }
+  function paint(){
+    pend = false;
+    var p = 1;
+    if (!still.matches){
+      var r = ol.getBoundingClientRect(), vh = innerHeight;
+      if (wide.matches) p = (vh * .8 - r.top) / Math.max(1, r.height);
+      else if (narrow.matches) p = (vh * .6 - (r.top + a)) / Math.max(1, len);
+      p = Math.min(1, Math.max(0, p));
+    }
+    ol.style.setProperty('--p', p.toFixed(4));
+    li.forEach(function(x, i){ x.classList.toggle('on', p >= i / (li.length - 1) - .001); });
+  }
+  function tick(){ if (seen && !pend){ pend = true; requestAnimationFrame(paint); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen = e[0].isIntersecting; tick(); }, {rootMargin: '20% 0px'}).observe(ol); else seen = true;
+  addEventListener('scroll', tick, {passive: true});
+  addEventListener('resize', geo);
+  [still, wide, narrow].forEach(function(m){ if (m.addEventListener) m.addEventListener('change', geo); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(geo);
+  addEventListener('load', geo);
+  geo();
 })();</script>
 </body>
 </html>
