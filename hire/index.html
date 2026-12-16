@@ -127,7 +127,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.9 var(--s
 a{color:inherit}
 img,svg{display:block}
 p{margin:0}
-:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.foot :focus-visible{outline-color:var(--neon)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
 .hl{background:linear-gradient(transparent 56%,var(--neon) 56%,var(--neon) 92%,transparent 92%);padding:0 .06em}
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:10px 16px;text-decoration:none}
@@ -268,10 +268,10 @@ form#hireForm{background:var(--white);padding:clamp(22px,3vw,36px);box-shadow:0 
 .field{margin-bottom:16px}
 .field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px;letter-spacing:.06em}
 .field label i{font-style:normal;color:#c2410c;margin-left:2px}
-.field input,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #c9ced8;border-radius:0;background:var(--white);font:400 1rem/1.5 var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #858fa2;border-radius:0;background:var(--white);font:400 1rem/1.5 var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 .field textarea{resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#69728a}
-.field input:hover,.field textarea:hover{border-color:#9aa3b5}
+.field input:hover,.field textarea:hover{border-color:var(--muted)}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,106,43,.25)}
 details.opt{margin:0 0 18px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 details.opt .field{padding:0 2px 4px}
@@ -492,7 +492,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 
 <section class="wrap sec" id="why">
   <div class="sec-h">
-    <h2>正職代招費用：人選報到後才開始算</h2>
+    <h2>正職代招費用：<span class="nw">人選報到後才開始算</span></h2>
   </div>
   <div class="price">
     <div class="pdesc">
