@@ -18,7 +18,8 @@
     sales:"utm_source=sales&utm_medium=direct&utm_campaign=card"
   };
   var k = (location.search.replace(/^\?/, "").split(/[&=]/)[0] || "").toLowerCase();
-  location.replace("/hire/" + (M[k] ? "?" + M[k] : "?utm_source=short&utm_medium=link&utm_campaign=" + encodeURIComponent(k || "none")));
+  // Threads 是給求職者看的帳號，導到職缺島；其他來源都是企業端
+  location.replace((k === "th" ? "/job365map/job365island/" : "/hire/") + (M[k] ? "?" + M[k] : "?utm_source=short&utm_medium=link&utm_campaign=" + encodeURIComponent(k || "none")));
 })();
 </script>
 <meta http-equiv="refresh" content="1; url=/hire/">
