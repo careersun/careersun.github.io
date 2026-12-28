@@ -650,7 +650,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 </script>
 <script>
 (function(){
-  function ev(name, p){ if (typeof gtag === "function") gtag("event", name, Object.assign({source:"home"}, p||{})); }
+  function ev(name, p){ if (typeof gtag === "function") gtag("event", name, Object.assign({from_page:"home"}, p||{})); }
   document.querySelectorAll("a[data-ga]").forEach(function(a){ a.addEventListener("click", function(){ ev(a.dataset.ga); }); });
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function countUp(el, to, sfx){

@@ -210,7 +210,7 @@ visibleID = setInterval(() => {
 // ---- 互動效果 ----
 (function(){
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function ev(name, p){ if (typeof gtag === "function") gtag("event", name, Object.assign({source:"hire"}, p||{})); }
+  function ev(name, p){ if (typeof gtag === "function") gtag("event", name, Object.assign({from_page:"hire"}, p||{})); }
 
   // 步驟：捲動到時依序出現，上方進度條跟著填滿
   var steps = document.querySelectorAll(".step"), bar = document.getElementById("stepsBar"), shown = 0;
@@ -263,7 +263,7 @@ visibleID = setInterval(() => {
 var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuUi_VQo325OEzF_uV4m9P23ZBckkkOgw9o4gL9HKWx99QdPUyuVA/exec";
 
 (function(){
-  function ev(name, params){ if (typeof gtag === "function") gtag("event", name, Object.assign({source:"hire"}, params||{})); }
+  function ev(name, params){ if (typeof gtag === "function") gtag("event", name, Object.assign({from_page:"hire"}, params||{})); }
   document.querySelectorAll("a[data-ga]").forEach(function(a){ a.addEventListener("click", function(){ ev(a.dataset.ga); }); });
 
   // 服務數據：讀取職缺地圖每天產生的統計
@@ -316,7 +316,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
 
 <script>
 (function(){
-  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({source:"hire"}, p||{})); }
+  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({from_page:"hire"}, p||{})); }
   var tabs = document.querySelectorAll('.tabs [role="tab"]');
   function show(id, scroll){
     var hit = false;
@@ -354,7 +354,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
     a.addEventListener("click", function(){
       var v = a.getAttribute("data-pick"), f = document.getElementById("f-job");
       if (f && v && !f.value) f.value = v;
-      if (typeof gtag === "function") gtag("event", "hire_pick", {source:"hire", role: v || "其他"});
+      if (typeof gtag === "function") gtag("event", "hire_pick", {from_page:"hire", role: v || "其他"});
       setTimeout(function(){ var c = document.getElementById(v ? "f-count" : "f-job") || f; if (c) c.focus({preventScroll:true}); }, 600);
     });
   });

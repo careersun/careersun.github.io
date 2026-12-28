@@ -670,8 +670,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
       how.textContent = v <= 30 ? "日費" + rate.toLocaleString("en-US") + "元 × " + v + "天" : "第一個月已收滿（日費" + rate.toLocaleString("en-US") + "元 × 30天），第二個月起0元";
     };
     r.addEventListener("input", calc);
-    document.querySelectorAll(".rates button").forEach(function(b){ b.addEventListener("click", function(){ window.__rate = +b.dataset.r; document.querySelectorAll(".rates button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); calc(); if (typeof gtag === "function") gtag("event", "hire_calc_rate", {source:"hire", rate: window.__rate}); }); });
-    r.addEventListener("change", function(){ if (!sent && typeof gtag === "function"){ sent = true; gtag("event", "hire_calc", {source:"hire", days:+r.value}); } });
+    document.querySelectorAll(".rates button").forEach(function(b){ b.addEventListener("click", function(){ window.__rate = +b.dataset.r; document.querySelectorAll(".rates button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); calc(); if (typeof gtag === "function") gtag("event", "hire_calc_rate", {from_page:"hire", rate: window.__rate}); }); });
+    r.addEventListener("change", function(){ if (!sent && typeof gtag === "function"){ sent = true; gtag("event", "hire_calc", {from_page:"hire", days:+r.value}); } });
     calc();
   }
   var picks = document.querySelectorAll(".pick-grid a");
@@ -685,7 +685,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
   var form = document.getElementById("hireForm"); if (!form) return;
   var fs1 = document.getElementById("fs1"), fs2 = document.getElementById("fs2"), st1 = document.getElementById("st1"), st2 = document.getElementById("st2"),
       recap = document.getElementById("recap"), msg = document.getElementById("formMsg"), done = document.getElementById("formDone");
-  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({source:"hire"}, p||{})); }
+  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({from_page:"hire"}, p||{})); }
   function num(v){ return v.replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }); }
   var rules = {
     job: function(v){ return v ? "" : "請填寫需求職缺"; },
@@ -770,7 +770,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px}
 var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuUi_VQo325OEzF_uV4m9P23ZBckkkOgw9o4gL9HKWx99QdPUyuVA/exec";
 
 (function(){
-  function ev(name, params){ if (typeof gtag === "function") gtag("event", name, Object.assign({source:"hire"}, params||{})); }
+  function ev(name, params){ if (typeof gtag === "function") gtag("event", name, Object.assign({from_page:"hire"}, params||{})); }
   document.querySelectorAll("a[data-ga]").forEach(function(a){ a.addEventListener("click", function(){ ev(a.dataset.ga); }); });
 
   function j365c(id, v){ var e = document.getElementById(id); if (!e) return; e.setAttribute("data-count", v); if (window.j365Count) j365Count(e, v); }
@@ -826,7 +826,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
 
 <script>
 (function(){
-  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({source:"hire"}, p||{})); }
+  function ga(n,p){ if (typeof gtag === "function") gtag("event", n, Object.assign({from_page:"hire"}, p||{})); }
   var tabs = document.querySelectorAll('.tabs [role="tab"]');
   function show(id, scroll){
     var hit = false;
@@ -864,7 +864,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
     a.addEventListener("click", function(){
       var v = a.getAttribute("data-pick"), f = document.getElementById("f-job");
       if (f && v && (!f.value || f.value === f.dataset.auto)){ f.value = v; f.dataset.auto = v; f.dispatchEvent(new Event("input", {bubbles:true})); }
-      if (typeof gtag === "function") gtag("event", "hire_pick", {source:"hire", role: v || "其他"});
+      if (typeof gtag === "function") gtag("event", "hire_pick", {from_page:"hire", role: v || "其他"});
       setTimeout(function(){ var c = document.getElementById(v ? "f-count" : "f-job") || f; if (c) c.focus({preventScroll:true}); }, 600);
     });
   });
@@ -924,7 +924,7 @@ var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxbaaqzVKwTEWvMwTuU
   w.appendChild(b);
   function sync(){ b.classList.toggle("on", !!f.value); }
   f.addEventListener("input", function(e){ if (e.isTrusted) delete f.dataset.auto; sync(); });
-  b.addEventListener("click", function(){ f.value = ""; delete f.dataset.auto; sync(); f.focus(); if (typeof gtag === "function") gtag("event", "hire_pick_clear", {source:"hire"}); });
+  b.addEventListener("click", function(){ f.value = ""; delete f.dataset.auto; sync(); f.focus(); if (typeof gtag === "function") gtag("event", "hire_pick_clear", {from_page:"hire"}); });
   var form = document.getElementById("hireForm"); if (form) form.addEventListener("reset", function(){ setTimeout(function(){ delete f.dataset.auto; sync(); }, 0); });
   sync();
 })();
