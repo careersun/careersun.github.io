@@ -245,6 +245,7 @@ footer .wrap{padding:0;max-width:none}
 .cta{margin:clamp(44px,6vw,64px) 0 0;padding:clamp(28px,4vw,40px);background:var(--ink);color:#fff}
 .article .cta h2{margin:0;padding:0;border:0;color:#fff}
 .cta p{color:#c9d0dc;margin:10px 0 0 !important}
+html body .cta p a{color:#fff}
 .cta .btn-line{color:#fff;border-color:#fff}
 .cta .btn-line:hover{background:#fff;color:var(--ink)}
 .about{margin:28px 0 0;padding:18px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font-size:.9rem;color:var(--sub)}
